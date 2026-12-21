@@ -1,0 +1,127 @@
+{
+  "query": "Cyberpunk cities",
+  "date": "2026-12-21",
+  "cost": 0.008,
+  "results": [
+    {
+      "title": "List of cyberpunk cities",
+      "url": "https://www.scifiideas.com/posts/list-of-cyberpunk-cities",
+      "excerpt": "# List of cyberpunk cities ## Fictional Cyberpunk Cities * Bay City - Altered Carbon * Budayeen - When Gravity Fails * City of a Thousand Planets - Valarian * Mega City - The Matrix * Mega-City One - Judge Dredd * Night City - Cyberpunk 2020 * Niihama - Ghost in the Shell * Neo Toyko - Akira * Tron City - Tron * Zyon - The Matrix [...] ## Real cities used in cyberpunk fiction * Amsterdam - Cyberpunk 2020 * Cape Town - Moxyland * Chiba City - Neuromancer * Chicago - Cyberpunk 2020, Shadowrun * Detroit - Robocop, Detroit: Become Human * Johannesburg - Zoo City * Kansas City - Looper * Hong Kong - Shadowrun * Los Angeles - Bladerunner * Manchester - Vurt * Moscow - Metro 203"
+    },
+    {
+      "title": "Which cities will end up looking the most cyberpunk in the coming century?",
+      "url": "https://www.quora.com/Which-cities-will-end-up-looking-the-most-cyberpunk-in-the-coming-century",
+      "excerpt": "Cross-cutting patterns and notes * Climate and pollution matter: persistent haze, flooding infrastructure, and nighttime humidity enhance neon glow and reflective surfaces. * Hybrid outcomes: some cities will produce “clean cyberpunk” (planned, corporatized, Dubai-like) while others will produce “gritty cyberpunk” (organic, layered, like parts of Tokyo, Mumbai, Lagos). [...] Conclusion Cities already combining high density, layered infrastructure, aggressive digital media, and stark socio-economic contrast are the likeliest to look “cyberpunk” by century’s end. Tokyo, the Korean metro cluster, the Greater Bay Area and Shanghai, plus megacities undergoing rapid informal-to"
+    },
+    {
+      "title": "CyberPunk Cities: Fiction or Reality?",
+      "url": "https://www.youtube.com/watch?v=p93lMyCCYig",
+      "excerpt": "# CyberPunk Cities: Fiction or Reality? ## Transcript And yet it's the tool that controls them. Say something nice. One of the key features of a cyberpunk city is the density and complexity. We have towering skyscrapers, usually overpopulated and polluted. We have labyrinthine streets and alleyways and a vast network of interconnected technologies. It's basically an urban jungle where people are forced to navigate a complex and dangerous landscape to survive. [...] But at the same time, cyberpunk cities can be places of opportunity and possibility where the marginalized can carve out a niche for themselves. And so I don't think it's an accident that the most common recurr"
+    },
+    {
+      "title": "Cyberpunk City Concept: Design, Art & Visions Of The Future",
+      "url": "https://smart.columbus.gov/columbus-news/cyberpunk-city-concept-design-art-and-visions-of-the-future-1764797096",
+      "excerpt": "# Cyberpunk City Concept: Design, Art & Visions Of The Future ## What Defines a Cyberpunk City? ### Neon and Grime Aesthetically, cyberpunk cities are known for their dazzling neon lights contrasting with the dark, grimy streets. Rain-slicked alleys, holographic advertisements, and towering megastructures create a visually striking environment. This combination of vibrant colors and urban decay reflects the duality of cyberpunk, where beauty and ugliness coexist. Graffiti and street art adorn the walls, adding a layer of rebellious expression to the urban landscape. [...] ## Key Elements of Cyberpunk City Design ### Verticality and Density Cyberpunk cities are often chara"
+    },
+    {
+      "title": "60 Ways to Describe a Cyberpunk City: Depicting the Futuristic, Gritty Urban Landscape - ImagiQuill",
+      "url": "https://imagiquill.com/60-ways-to-describe-a-cyberpunk-city-depicting-the-futuristic-gritty-urban-landscape",
+      "excerpt": "# 60 Ways to Describe a Cyberpunk City: Depicting the Futuristic, Gritty Urban Landscape These cities are sprawling, neon-lit metropolises where towering skyscrapers loom over dark alleyways, where the rich thrive in gleaming towers while the poor scrape by in the shadow of crumbling infrastructure. Cyberpunk cities pulse with life and danger, offering an environment where innovation and oppression collide. They are places where technology permeates every aspect of life, from towering advertisements to cybernetic enhancements, yet corruption and inequality run rampant. [...] In these cities, the divide between the powerful elite and the struggling masses is stark, and sur"
+    }
+  ],
+  "plan": {
+    "spots": [
+      {
+        "name": "Neon Alley",
+        "info": "Dazzling neon lights contrast with dark, grimy streets and rain-slicked alleys in cyberpunk cities.",
+        "clue": "Look where bright signs glow on dark, rain-slicked paths.",
+        "source": 3,
+        "model": "tower",
+        "first": "note",
+        "activity": {
+          "kind": "Quiz",
+          "question": "Which real city appears in Cyberpunk 2020 fiction?",
+          "answers": [
+            "Amsterdam",
+            "Budayeen",
+            "Tron City"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Megastructure Spire",
+        "info": "Towering skyscrapers and megastructures create high density and complexity in cyberpunk cities.",
+        "clue": "Seek the tallest towers rising above crowded streets.",
+        "source": 2,
+        "model": "peak",
+        "first": "activity",
+        "activity": {
+          "kind": "Timeline",
+          "question": "Ride the last train through a neon city.",
+          "answers": [
+            "Dusk",
+            "Midnight",
+            "Dawn"
+          ],
+          "details": [
+            "We board on a skybridge, high between the towers.",
+            "A wall of holographic ads flashes past our window.",
+            "We descend into a maze of narrow streets as the city wakes up."
+          ]
+        }
+      },
+      {
+        "name": "Hologram Plaza",
+        "info": "Holographic advertisements and aggressive digital media shape cyberpunk urban landscapes.",
+        "clue": "Follow glowing ads flickering across crowded avenues.",
+        "source": 1,
+        "model": "pagoda",
+        "first": "note",
+        "activity": {
+          "kind": "Puzzle",
+          "question": "Rebuild the planet to discover how neon and grime mix."
+        }
+      },
+      {
+        "name": "Gritty Ward",
+        "info": "Stark socio-economic contrast pairs gleaming towers with crumbling infrastructure and street art.",
+        "clue": "Search where gleaming towers cast shadows over worn walls.",
+        "source": 4,
+        "model": "house",
+        "first": "activity",
+        "activity": {
+          "kind": "Lab",
+          "question": "What if each grid block powered 12 holographic signs?",
+          "input": "Grid blocks",
+          "output": "Holographic signs",
+          "rate": 12,
+          "unit": ""
+        }
+      },
+      {
+        "name": "Rainy Overpass",
+        "info": "Nighttime humidity, haze, and reflective surfaces amplify neon glow across layered city spaces.",
+        "clue": "Find the wet walkway glowing under misty night air.",
+        "source": 1,
+        "model": "beacon",
+        "first": "note",
+        "activity": {
+          "kind": "Dial",
+          "question": "Compare two cyberpunk city styles",
+          "answers": [
+            "Clean cyberpunk",
+            "Gritty cyberpunk"
+          ],
+          "details": [
+            "Planned and corporatized spaces similar to Dubai.",
+            "Organic, layered spaces like parts of Tokyo, Mumbai, or Lagos."
+          ]
+        }
+      }
+    ],
+    "biome": "neon",
+    "cost": 0.00015
+  },
+  "edited": true
+}

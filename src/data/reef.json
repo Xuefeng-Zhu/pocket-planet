@@ -1,0 +1,127 @@
+{
+  "query": "Deep sea life",
+  "date": "2026-12-21",
+  "cost": 0.008,
+  "results": [
+    {
+      "title": "Explaining The Ocean on Instagram: \"The deepest parts of the ocean — known as the hadal zone — begin around 6,000 meters (20,000 ft) below t",
+      "url": "https://www.instagram.com/reel/DTS_QidlSni",
+      "excerpt": "Image 3: explainingtheocean's profile picture explainingtheocean8w The deepest parts of the ocean — known as the hadal zone — begin around 6,000 meters (20,000 ft) below the surface. Despite crushing pressure, freezing temperatures, and total darkness, life still exists here. Some of the deepest-living creatures ever recorded include: [...] • Snailfish — observed at depths exceeding 8,300 meters, making them the deepest known fish. Their gelatinous bodies lack air-filled spaces, allowing them to survive immense pressure. • Deep-sea amphipods — shrimp-like scavengers found in trenches over 10,000 meters, feeding on organic debris that sinks from above. • Sea cucumbers — so"
+    },
+    {
+      "title": "Deep-Sea Life → News → Sustainability",
+      "url": "https://news.sustainability-directory.com/news/deep-sea-life",
+      "excerpt": "# Deep-Sea Life ## Definition Deep-sea life refers to the organisms residing in the abyssal, hadal, and bathyal ocean zones, generally below 200 meters depth. These habitats exist under high pressure, perpetual darkness, and cold temperatures, necessitating specialized biological adjustments like reduced metabolic rates and chemosynthesis-dependent food webs near thermal vents. This distinct biodiversity holds a crucial place in global marine ecology and substantially contributes to oceanic carbon cycling."
+    },
+    {
+      "title": "Marine Biology and Ecosystems | U.S. Geological Survey",
+      "url": "https://www.usgs.gov/science/science-explorer/ocean/marine-biology-and-ecosystems?field_pub_type_target_id=All&field_release_date_value=&field_states_target_id=&items_per_search_title=&search_title=&items_per_page=6&page=8",
+      "excerpt": "# Marine Biology and Ecosystems ## CASC Fish Research ### Exploring Deep-sea Ecosystems Most life in the ocean exists in surface waters above 200 meters depth where they have access to sunlight. However, even below 200 meters, where little to no sunlight reaches, temperatures drop, and pressure increases, abundant life exists. A diversity of organisms, including fishes, crustaceans, cephalopods, anemones, sea stars, microbes, and even corals make their home in the deep sea."
+    },
+    {
+      "title": "Life in Extreme Environments: Investigating How Life Thrives in the Harsh Conditions of the Deep Sea",
+      "url": "https://diversedaily.com/life-in-extreme-environments-investigating-how-life-thrives-in-the-harsh-conditions-of-the-deep-sea",
+      "excerpt": "# Life in Extreme Environments: Investigating How Life Thrives in the Harsh Conditions of the Deep Sea ## Introduction to Deep Sea Environments The absence of sunlight below the photic zone, which extends to about 200 meters, means that deep sea ecosystems rely on alternative energy sources. Chemosynthesis, rather than photosynthesis, is a primary process driving life in these depths. Organisms such as bacteria and archaea convert chemical energy from hydrothermal vents and cold seeps into organic matter, forming the base of the food web. [...] ## The Challenges of Deep Sea Survival For every 10 meters descended, pressure increases by approximately one atmosphere. In the "
+    },
+    {
+      "title": "Deep Sea Life: in the Deepest Trenches, Around Vents, Among Marine Snow | Sea Life, Islands and Oceania — Facts and Details",
+      "url": "https://ioa.factsanddetails.com/article/entry-107.html",
+      "excerpt": "# DEEP SEA LIFE Now it turns out that it is all biosphere, and indeed that life might even have begun in the deep, around hot hydrothermal vents, where seawater that has leaked down through the Earth’s crust and been heated to beyond boiling point by the Earth’s magma erupts back into the ocean. Microbes discovered down there can survive being baked in an oven at 121 degrees Celsius (250 degrees F). \\[Source: Steven Poole, The Telegraph, March 13, 2021] Pressure increases with ocean depth. [...] Many animals that live in the sea have no trouble at all with high pressure. Whales, for instance, can withstand dramatic pressure changes because their bodies are more flexible. "
+    }
+  ],
+  "plan": {
+    "spots": [
+      {
+        "name": "Hadal Trench",
+        "info": "The hadal zone begins around 6,000 meters deep with crushing pressure, freezing temperatures, and total darkness. Snailfish live past 8,300 meters without air-filled spaces.",
+        "clue": "Find the darkest zone starting near 6,000 meters below the surface.",
+        "source": 0,
+        "model": "whale",
+        "first": "activity",
+        "activity": {
+          "kind": "Quiz",
+          "question": "Which creature has been observed at depths exceeding 8,300 meters?",
+          "answers": [
+            "Snailfish",
+            "Sea star",
+            "Coral"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Deep Sea Zone",
+        "info": "Deep-sea life spans bathyal, abyssal, and hadal zones below 200 meters. Organisms adapt with slower metabolic rates and support global marine ecology and carbon cycling.",
+        "clue": "Look below 200 meters where cold, dark waters cycle ocean carbon.",
+        "source": 1,
+        "model": "boat",
+        "first": "note",
+        "activity": {
+          "kind": "Timeline",
+          "question": "Follow an imaginary dive to the vents",
+          "answers": [
+            "Descent",
+            "Deep water",
+            "Vent field"
+          ],
+          "details": [
+            "Our sub leaves the sunlit surface.",
+            "The water gets colder and darker as we descend.",
+            "Near the vents, microbes use chemical energy to support a food web."
+          ]
+        }
+      },
+      {
+        "name": "Twilight Shelf",
+        "info": "Below 200 meters, sunlight fades, temperatures drop, and pressure rises. Fishes, crustaceans, cephalopods, anemones, sea stars, microbes, and corals inhabit these depths.",
+        "clue": "Search past the sunlit top 200 meters for corals and sea stars.",
+        "source": 2,
+        "model": "beacon",
+        "first": "activity",
+        "activity": {
+          "kind": "Lab",
+          "question": "What if each dive took 45 minutes?",
+          "input": "Dives",
+          "output": "Dive time",
+          "rate": 45,
+          "unit": "min"
+        }
+      },
+      {
+        "name": "Vent Chimney",
+        "info": "Below the 200-meter photic zone, chemosynthesis replaces photosynthesis. Bacteria and archaea convert chemical energy from hydrothermal vents and cold seeps into organic matter.",
+        "clue": "Seek microbes turning vent chemicals into food without sunlight.",
+        "source": 3,
+        "model": "peak",
+        "first": "note",
+        "activity": {
+          "kind": "Puzzle",
+          "question": "Rebuild the planet to discover how chemosynthesis fuels vent life."
+        }
+      },
+      {
+        "name": "Magma Seep",
+        "info": "Seawater heated beyond boiling by magma erupts from hydrothermal vents. Microbes there can survive 121 degrees Celsius (250 degrees F) as pressure climbs with depth.",
+        "clue": "Spot hot vent water heated past boiling by Earth's crust magma.",
+        "source": 4,
+        "model": "tower",
+        "first": "activity",
+        "activity": {
+          "kind": "Dial",
+          "question": "Compare depth and heat conditions",
+          "answers": [
+            "Shallow sunlit sea",
+            "Hydrothermal vents"
+          ],
+          "details": [
+            "Most ocean life sits above 200 meters with sunlight",
+            "Magma heats crust water past boiling where hardy microbes live"
+          ]
+        }
+      }
+    ],
+    "biome": "reef",
+    "cost": 0.00015
+  },
+  "edited": true
+}

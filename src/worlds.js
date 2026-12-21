@@ -1,3 +1,8 @@
+import { classify, look } from './biomes.js'
+import orbit from './data/orbit.json'
+import neon from './data/neon.json'
+import jurassic from './data/jurassic.json'
+import reef from './data/reef.json'
 import tokyoFood from './data/tokyo-food.json'
 import market from './data/market.json'
 import fuji from './data/fuji.json'
@@ -253,23 +258,24 @@ export function fromSearch(name, search) {
         return { name: label, info, search: record, source, model, activity }
       })
   const color = () => Math.floor(rand() * 360)
-  const isMarket = /夜市|美食|小吃|night market|street food|ramen|restaurants?|cuisine|cooking/i.test(
-    name,
-  )
-  if (isMarket)
+  const theme = classify(name, plan?.biome)
+  if (theme === 'market')
     spots.forEach((s, i) => {
       s.model = ['bowl', 'stall', 'house', 'stall', 'grove'][i]
     })
-  return {
+  return look({
     id: crypto.randomUUID(),
     name,
-    theme: isMarket ? 'market' : 'custom',
+    theme,
     spots,
     land: 'hsl(' + color() + ', 55%, 70%)',
     water: 'hsl(' + (175 + Math.floor(rand() * 61)) + ', 70%, 53%)',
-  }
+  })
 }
 
 worlds.push({ ...fromSearch(market.query, market), id: 'market', water: '#5651ac', land: '#dda392' })
 
 worlds.push({ ...fromSearch(tokyoFood.query, tokyoFood), id: 'tokyo' })
+
+for (const [id, data] of Object.entries({ orbit, reef, jurassic, neon }))
+  worlds.push({ ...fromSearch(data.query, data), id, edited: data.edited })

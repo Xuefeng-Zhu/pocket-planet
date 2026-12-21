@@ -1,0 +1,127 @@
+{
+  "query": "Age of dinosaurs",
+  "date": "2026-12-21",
+  "cost": 0.008,
+  "results": [
+    {
+      "title": "Mistaken Extinction: Dinosaur Evolution and the Origin of Birds [1 ed.] 071672944X, 9780716729440 - DOKUMEN.PUB",
+      "url": "https://dokumen.pub/mistaken-extinction-dinosaur-evolution-and-the-origin-of-birds-1nbsped-071672944x-9780716729440.html",
+      "excerpt": "The age of the era during which dinosaurs ruled the Earth is truly mind-boggling (fig. 1.02)1. Most of us are used to dealing in time scales ranging from days to decades, but the dinosaurs, as we commonly recognize them, lived more than 60 million years before any people were around. The roots of our own human ancestry stretch back only four or five million years. [...] However, the Mesozoic Era, often termed the Age of Dinosaurs, stretched from about 250 million years ago up to about 65 million years ago. This era lasted more than 35 times longer than the entire evolutionary history of humans to this point. If a human generation is assumed to average 20 years, then 9,150"
+    },
+    {
+      "title": "How are people able to determine the age of dinosaurs? - Quora",
+      "url": "https://www.quora.com/How-are-people-able-to-determine-the-age-of-dinosaurs",
+      "excerpt": "4) Practical outcomes and examples - Absolute dating places most non-avian dinosaurs in the Triassic–Jurassic–Cretaceous (approx. 252–66 million years ago) with specific formations often resolved to ±0.1–1 million years using U–Pb/Ar–Ar. - Histological studies have produced life-tables for several species (e.g., growth curves for Maiasaura, Tyrannosaurus, Triceratops), showing ages at maturity, growth spurts, and maximum lifespans (typically decades, not centuries). Summary"
+    },
+    {
+      "title": "During which geologic periods did dinosaurs live? | Britannica",
+      "url": "https://www.britannica.com/animal/During-which-geologic-periods-did-dinosaurs-live",
+      "excerpt": "# During which geologic periods did dinosaurs live? - Triassic Period: Dinosaurs first appeared during the Middle to Late Triassic, roughly 245 to 237 million years ago.13 - Jurassic Period: Dinosaurs underwent a great radiation and became the dominant form of terrestrial animal life.415 - Cretaceous Period: Dinosaurs continued to thrive as the dominant land animals until their extinction at the end of this period, approximately 66 million years ago.156"
+    },
+    {
+      "title": "Dinosaur",
+      "url": "https://www.sciencedaily.com/terms/dinosaur.htm",
+      "excerpt": "# Dinosaur Dinosaurs were vertebrate animals that dominated terrestrial ecosystems for over 160 million years, first appearing approximately 230 million years ago. At the end of the Cretaceous Period, 65 million years ago, a catastrophic extinction event ended the dominance of dinosaurs on land. One group of dinosaurs is known to have survived to the present day: taxonomists believe modern birds are direct descendants of theropod dinosaurs."
+    },
+    {
+      "title": "Dinosaurs",
+      "url": "https://www.dw.com/en/dinosaurs/t-64688288",
+      "excerpt": "Dinosaurs are a group of diverse reptiles that lived between 245 and 66 million years ago. Paleontologists use fossilized bones and other discoveries to reconstruct details about dinosaurs and how they lived."
+    }
+  ],
+  "plan": {
+    "spots": [
+      {
+        "name": "Mesozoic Ridge",
+        "info": "The Mesozoic Era is known as the Age of Dinosaurs. Step through its three periods.",
+        "clue": "Look where ancient reptiles ruled long before any humans walked the earth.",
+        "source": 0,
+        "model": "peak",
+        "first": "note",
+        "activity": {
+          "kind": "Timeline",
+          "question": "Trace the main geologic periods of the Age of Dinosaurs",
+          "answers": [
+            "Triassic",
+            "Jurassic",
+            "Cretaceous"
+          ],
+          "details": [
+            "The first dinosaurs appear.",
+            "Dinosaurs diversify and dominate many ecosystems on land.",
+            "The period ends with the extinction of non-avian dinosaurs."
+          ]
+        }
+      },
+      {
+        "name": "Dating Tower",
+        "info": "Absolute dating places most non-avian dinosaurs across the Triassic, Jurassic, and Cretaceous periods, often resolving specific formations within 0.1 to 1 million years.",
+        "clue": "Climb the high stone shaft where rock clocks measure millions of years.",
+        "source": 1,
+        "model": "tower",
+        "first": "activity",
+        "activity": {
+          "kind": "Quiz",
+          "question": "What do histological studies show about dinosaur lifespans?",
+          "answers": [
+            "Many lived for decades",
+            "Dinosaurs lived for thousands of years",
+            "Growth curves show no maturity age"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Bone Grove",
+        "info": "Paleontologists use fossilized bones and other discoveries to reconstruct details about dinosaurs and how they lived between 245 and 66 million years ago.",
+        "clue": "Step among quiet ancient trees where fossilized bones reveal past life.",
+        "source": 4,
+        "model": "grove",
+        "first": "note",
+        "activity": {
+          "kind": "Puzzle",
+          "question": "Rebuild the planet to discover how fossilized bones help scientists study ancient life"
+        }
+      },
+      {
+        "name": "Bird Shrine",
+        "info": "Birds are living descendants of theropod dinosaurs.",
+        "clue": "Visit the sanctuary honoring direct descendants of theropod dinosaurs.",
+        "source": 3,
+        "model": "shrine",
+        "first": "activity",
+        "activity": {
+          "kind": "Dial",
+          "question": "Compare two clues to the dinosaur past",
+          "answers": [
+            "Fossils",
+            "Living relatives"
+          ],
+          "details": [
+            "Preserved bones help paleontologists reconstruct ancient animals.",
+            "Modern birds trace their ancestry to theropod dinosaurs."
+          ]
+        }
+      },
+      {
+        "name": "Fossil Beacon",
+        "info": "Dinosaurs were vertebrate animals that appeared around 230 million years ago and ruled terrestrial ecosystems for over 160 million years.",
+        "clue": "Follow the guiding light where sample counts multiply across the dig.",
+        "source": 3,
+        "model": "beacon",
+        "first": "activity",
+        "activity": {
+          "kind": "Lab",
+          "question": "What if each fossil dig logged 4 bone finds?",
+          "input": "Digs",
+          "output": "Bone finds",
+          "rate": 4,
+          "unit": ""
+        }
+      }
+    ],
+    "biome": "jurassic",
+    "cost": 0.00015
+  },
+  "edited": true
+}

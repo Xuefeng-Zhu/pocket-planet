@@ -1,0 +1,127 @@
+{
+  "query": "Black holes",
+  "date": "2026-12-21",
+  "cost": 0.008,
+  "results": [
+    {
+      "title": "Black Holes: Facts and Theories | PDF | Black Hole | Gravity",
+      "url": "https://www.scribd.com/document/412415106/Presentation-about-black-holes",
+      "excerpt": "1\\) Black holes are objects of extreme density with gravitational fields so strong that not even light can escape. Albert Einstein first predicted black holes in 1916 and the first one was discovered in 1971. 2) There are three types of black holes: stellar, supermassive, and intermediate. Black holes are incredibly massive but small, concentrating a large amount of mass into a very small region and creating powerful gravitational forces that can pull in nearby stars and gas."
+    },
+    {
+      "title": "BLACK HOLE: A MYSTERY IN THE UNIVERSE",
+      "url": "https://www.ijnrd.org/papers/IJNRD2404120.pdf",
+      "excerpt": "# 1. INTRODUCTION ## WHAT ARE BLACK HOLES? then escape from the earth. Thus, a black hole is a region in space with so much gravity that not even lights (the fastest thing around) can escape, hence the name. To an observer, it will just appear as a sphere of perfect lack. At the centre of a black hole is an object called a singularity, a point of zero size and infinite density. A black hole is an object for which nothing can have a high enough escape velocity to become free from it. [...] To reiterate, a black hole is a region in space where gravity is so incredibly strong that the escape velocity exceeds the speed of light. Escape velocity refers to the minimum velocity "
+    },
+    {
+      "title": "Black holes | PDF",
+      "url": "https://www.slideshare.net/slideshow/black-holes-83582516/83582516",
+      "excerpt": "# Black holes Black holes are regions of space where gravity is so strong that nothing, not even light, can escape. They have an event horizon surrounding a singularity of infinite density. There are three main types - stellar black holes formed by collapsed stars, supermassive black holes millions of times the sun's mass at galaxy centers, and miniature black holes theorized to have formed in the early universe."
+    },
+    {
+      "title": "Black Hole - Definition, Formation, Types, and Mysteries",
+      "url": "https://sciencenotes.org/black-hole-definition-formation-types-and-mysteries",
+      "excerpt": "Black Hole Definition and Diagram A black hole is a region of space-time where gravity is so intense that even light cannot escape once it crosses a boundary known as the event horizon. In other words, its escape velocity exceeds the speed of light. Black holes are solutions to Einstein’s field equations of general relativity and represent the end state of gravitational collapse for sufficiently compact masses. [...] # Life Cycle of a Black Hole #### 1. Formation (Birth) Black holes are born through catastrophic gravitational collapse. In most cases, a massive star reaches the end of its life and exhausts its nuclear fuel. Without the outward pressure of fusion to support"
+    },
+    {
+      "title": "Black Holes — Orbisica",
+      "url": "https://orbisica.com/articles/black-holes",
+      "excerpt": "# Black Holes ## What is a black hole? A black hole is an astronomical object whose gravity is so strong that nothing, not even light, can escape it.1 In truth it is not a hole at all: it is a huge concentration of matter packed into a very tiny space, so dense that gravity just beneath its surface prevents even light from escaping.1 Black holes neither emit nor reflect light, making them effectively invisible to telescopes, so scientists detect and study them by how they affect their surroundings.1 [...] The event horizon is not a surface like Earth's or the Sun's; it is a boundary that contains all the matter that makes up the black hole.1 Inside this boundary, the velo"
+    }
+  ],
+  "plan": {
+    "spots": [
+      {
+        "name": "Gravity Well",
+        "info": "Extreme density creates gravity strong enough that not even light escapes.",
+        "clue": "Find the deep pull that keeps light from getting out.",
+        "source": 0,
+        "model": "peak",
+        "first": "note",
+        "activity": {
+          "kind": "Quiz",
+          "question": "Which object has gravity so strong that not even light can escape?",
+          "answers": [
+            "Black hole",
+            "White dwarf",
+            "Neutron star"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Singularity Core",
+        "info": "General relativity predicts a singularity at the center. Whether this is a physical object or a limit of the theory remains an open question.",
+        "clue": "Seek a theoretical point of infinite density.",
+        "source": 1,
+        "model": "tower",
+        "first": "activity",
+        "activity": {
+          "kind": "Timeline",
+          "question": "Follow an imaginary probe falling into a black hole.",
+          "answers": [
+            "Approach",
+            "Crossing",
+            "Final descent"
+          ],
+          "details": [
+            "The probe sends a signal from outside the event horizon.",
+            "The probe crosses the horizon. No more signals from the probe can reach us.",
+            "Our imaginary flight ends at the predicted singularity. What actually happens there is unknown."
+          ]
+        }
+      },
+      {
+        "name": "Event Horizon",
+        "info": "Once light crosses the event horizon inward, it cannot escape.",
+        "clue": "Which boundary marks the point of no return?",
+        "source": 3,
+        "model": "pagoda",
+        "first": "note",
+        "activity": {
+          "kind": "Puzzle",
+          "question": "Rebuild the planet to discover how gravity traps light at the boundary"
+        }
+      },
+      {
+        "name": "Mass Scales",
+        "info": "Astronomers study black holes ranging from stellar mass to supermassive.",
+        "clue": "Find the place to compare stellar and supermassive objects.",
+        "source": 2,
+        "model": "shrine",
+        "first": "activity",
+        "activity": {
+          "kind": "Lab",
+          "question": "What if a telescope took 6 exposures each night?",
+          "input": "Nights",
+          "output": "Exposures",
+          "rate": 6,
+          "unit": ""
+        }
+      },
+      {
+        "name": "Shadow Clues",
+        "info": "Because black holes emit or reflect no light, nearby effects reveal them.",
+        "clue": "Spot the dark sphere revealed by effects on nearby matter.",
+        "source": 4,
+        "model": "grove",
+        "first": "note",
+        "activity": {
+          "kind": "Dial",
+          "question": "Compare what black holes do with light versus how scientists study them",
+          "answers": [
+            "Light emission",
+            "Surrounding effects"
+          ],
+          "details": [
+            "No light from inside the event horizon can reach the telescope.",
+            "Scientists detect black holes by how they affect their surroundings."
+          ]
+        }
+      }
+    ],
+    "biome": "orbit",
+    "cost": 0.00015
+  },
+  "edited": true
+}

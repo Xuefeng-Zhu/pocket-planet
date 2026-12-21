@@ -1,5 +1,7 @@
 import * as T from 'three'
 
+import { ecology } from './ecology.js'
+import { kits } from './biomes.js'
 const tau = Math.PI * 2
 const up = new T.Vector3(0, 1, 0)
 export const vec = (...args) => new T.Vector3(...args)
@@ -17,7 +19,11 @@ export function build(world) {
     terrains = []
   const clay = new T.MeshStandardMaterial({ roughness: 0.86, flatShading: true })
   const soft = new T.MeshStandardMaterial({ roughness: 0.85 })
+  const glow = new T.MeshBasicMaterial()
   const shapes = {
+    light: new T.BoxGeometry(),
+    pearl: new T.SphereGeometry(1, 8, 6),
+    hoop: new T.TorusGeometry(1, 0.008, 6, 96).rotateX(Math.PI / 2),
     block: new T.BoxGeometry(),
     ball: new T.SphereGeometry(1, 12, 9),
     rock: new T.DodecahedronGeometry(1),
@@ -74,7 +80,13 @@ export function build(world) {
     gold = '#ffba49'
   const ocean = new T.Mesh(
     new T.IcosahedronGeometry(1, 16),
-    new T.MeshStandardMaterial({ color: world.water || '#21badb', roughness: 0.38, flatShading: true }),
+    theme === 'orbit'
+      ? new T.MeshBasicMaterial({ color: world.water })
+      : new T.MeshStandardMaterial({
+          color: world.water || '#21badb',
+          roughness: 0.38,
+          flatShading: true,
+        }),
   )
   ocean.receiveShadow = true
   root.add(ocean)
@@ -102,10 +114,10 @@ export function build(world) {
       [0.65, level, grass],
       [0.93, level, grass],
       [0.965, level - 0.009, grass],
-      [0.994, 1.023, ice ? '#adc3e1' : '#ce955b'],
-      [1.035, 1.011, '#ffdb90'],
-      [1.065, 1.004, '#99efdf'],
-      [1.11, 0.995, '#59dcdc'],
+      [0.994, 1.023, kits[theme] ? world.land : ice ? '#adc3e1' : '#ce955b'],
+      [1.035, 1.011, kits[theme]?.accent || '#ffdb90'],
+      [1.065, 1.004, theme === 'neon' ? '#561b81' : '#99efdf'],
+      [1.11, 0.995, theme === 'neon' ? '#6b56ad' : '#59dcdc'],
     ]) {
       const next = band(f, h)
       for (let i = 0; i < count; i++) {
@@ -382,151 +394,177 @@ export function build(world) {
     boat,
     grove: (g) => tree(g, 1.52, true),
   }
-  const sites = world.spots.map((spot, i) => {
-    const [x, y] = [
-      [-0.26, 0.893],
-      [0.59, 0.576],
-      [-0.811, 0.203],
-      [0.574, -0.498],
-      [-0.305, -0.19],
-    ][i]
-    const n = surface(x, y)
-    const water = ['shrine', 'boat', 'whale'].includes(spot.model)
-    const size = sea ? 0.27 : i === 0 ? 0.49 : i === 4 ? 0.37 : 0.353
-    const floor = water ? null : land(n, size, size * 0.92)
-    const g = mount(n, water ? 0.997 : 1.05)
-    g.rotation.order = 'YXZ'
-    g.rotateY([0.05, -0.34, 0.25, -0.1, 0.52][i])
-    if (i >= 3) g.rotateX(-0.68)
-    if (spot.model === 'pagoda') g.rotateX(-0.5)
-    if (spot.model === 'tower') g.rotateX(-0.28)
-    if (spot.model === 'shrine') {
-      if (i === 3) {
-        g.position.copy(vec(0.49, -0.674, 0.63))
-        g.quaternion.setFromUnitVectors(up, vec(0.24, 0.66, 0.72).normalize())
+  let sites
+  if (kits[theme])
+    sites = ecology(world, {
+      root,
+      vec,
+      mount,
+      surface,
+      land,
+      group,
+      put,
+      block,
+      ball,
+      rock,
+      beam,
+      post,
+      rand,
+      pick,
+    })
+  else {
+    sites = world.spots.map((spot, i) => {
+      const [x, y] = [
+        [-0.26, 0.893],
+        [0.59, 0.576],
+        [-0.811, 0.203],
+        [0.574, -0.498],
+        [-0.305, -0.19],
+      ][i]
+      const n =
+        theme === 'custom'
+          ? surface(x + 0.09 * (rand() - 0.5), y + 0.07 * (rand() - 0.5))
+          : surface(x, y)
+      const water = ['shrine', 'boat', 'whale'].includes(spot.model)
+      const size = sea ? 0.27 : i === 0 ? 0.49 : i === 4 ? 0.37 : 0.353
+      const floor = water ? null : land(n, size, size * 0.92)
+      const g = mount(n, water ? 0.997 : 1.05)
+      g.rotation.order = 'YXZ'
+      g.rotateY([0.05, -0.34, 0.25, -0.1, 0.52][i])
+      if (i >= 3) g.rotateX(-0.68)
+      if (spot.model === 'pagoda') g.rotateX(-0.5)
+      if (spot.model === 'tower') g.rotateX(-0.28)
+      if (spot.model === 'shrine') {
+        if (i === 3) {
+          g.position.copy(vec(0.49, -0.674, 0.63))
+          g.quaternion.setFromUnitVectors(up, vec(0.24, 0.66, 0.72).normalize())
+        }
       }
-    }
-    if (['bowl', 'stall'].includes(spot.model) && i < 3) g.rotateX(-0.27)
-    landmarks[spot.model](g)
-    if (floor) {
-      for (let j = 0; j < 65; j++) {
-        const a = rand() * tau,
-          r = size * (0.56 + 0.38 * rand()),
-          u = r * Math.cos(a),
-          v = r * 0.85 * Math.sin(a)
-        if (j < 12 && spot.model !== 'peak')
-          tree(floor(u, v), 0.4 + rand() * 0.49, japan && j % 2 === 0)
-        else if (j < 17) rock(floor(u, v), '#b2b2a1', 0, 0, 0, 0.043, 0.037, 0.039)
-        else
-          ball(
-            floor(u, v),
-            pick(['#fff9c9', '#ffa746', '#fff', '#f8929b']),
-            0,
-            0.009,
-            0,
-            0.006 + rand() * 0.007,
-          )
+      if (['bowl', 'stall'].includes(spot.model) && i < 3) g.rotateX(-0.27)
+      landmarks[spot.model](g)
+      if (floor) {
+        for (let j = 0; j < 65; j++) {
+          const a = rand() * tau,
+            r = size * (0.56 + 0.38 * rand()),
+            u = r * Math.cos(a),
+            v = r * 0.85 * Math.sin(a)
+          if (j < 12 && spot.model !== 'peak')
+            tree(floor(u, v), 0.4 + rand() * 0.49, japan && j % 2 === 0)
+          else if (j < 17) rock(floor(u, v), '#b2b2a1', 0, 0, 0, 0.043, 0.037, 0.039)
+          else
+            ball(
+              floor(u, v),
+              pick(['#fff9c9', '#ffa746', '#fff', '#f8929b']),
+              0,
+              0.009,
+              0,
+              0.006 + rand() * 0.007,
+            )
+        }
       }
+      return { n, g }
+    })
+    // Smaller islands extend all the way around the back.
+    const extras = sea
+      ? [
+          [0.86, 0.02],
+          [-0.53, -0.72],
+        ]
+      : [
+          [0.178, 0.759],
+          [0.872, 0.082],
+          [-0.56, 0.592],
+          [-0.534, -0.58],
+          [0.038, -0.85],
+          [-0.09, 0.324],
+          [0.286, 0.238],
+        ]
+    const islands = extras.map(([x, y]) => [surface(x, y), 0.228 + rand() * 0.073])
+    for (let j = 0; j < 16; j++) {
+      const a = j * 2.4,
+        r = Math.sqrt((j + 0.25) / 16)
+      islands.push([
+        surface(Math.sin(a) * r, Math.cos(a) * r, true),
+        sea ? 0.145 : 0.27 + rand() * 0.115,
+      ])
     }
-    return { n, g }
-  })
-  // Smaller islands extend all the way around the back.
-  const extras = sea
-    ? [
-        [0.86, 0.02],
-        [-0.53, -0.72],
-      ]
-    : [
-        [0.178, 0.759],
-        [0.872, 0.082],
-        [-0.56, 0.592],
-        [-0.534, -0.58],
-        [0.038, -0.85],
-        [-0.09, 0.324],
-        [0.286, 0.238],
-      ]
-  const islands = extras.map(([x, y]) => [surface(x, y), 0.228 + rand() * 0.073])
-  for (let j = 0; j < 16; j++) {
-    const a = j * 2.4,
-      r = Math.sqrt((j + 0.25) / 16)
-    islands.push([surface(Math.sin(a) * r, Math.cos(a) * r, true), sea ? 0.145 : 0.27 + rand() * 0.115])
-  }
-  islands.forEach(([n, r], i) => {
-    const on = land(n, r, r * 0.86, 1.038)
-    if (world.theme === 'market' && i % 3 === 0) {
-      const p = on(0, 0)
-      p.scale.setScalar(0.61)
-      stall(p)
-    } else if (i === 0 || i === 3 || i === 6 || i % 5 === 3) house(on(0, 0), 0.86)
-    else if (i === 1 || i === 9) beacon(on(0, 0))
-    else if (i === 8 || i === 13) peak(on(0, 0), 0.72)
-    else tree(on(0, 0), 0.98, japan)
-    for (let j = 0; j < 9; j++) {
-      const a = (tau * j) / 9
-      const p = on(r * 0.68 * Math.sin(a), r * 0.51 * Math.cos(a))
-      if (j % 3 === 0) rock(p, '#a6a396', 0, 0, 0, 0.041, 0.04, 0.052)
-      else tree(p, 0.37 + rand() * 0.46, japan && j % 2 === 1)
+    islands.forEach(([n, r], i) => {
+      const on = land(n, r, r * 0.86, 1.038)
+      if (world.theme === 'market' && i % 3 === 0) {
+        const p = on(0, 0)
+        p.scale.setScalar(0.61)
+        stall(p)
+      } else if (i === 0 || i === 3 || i === 6 || i % 5 === 3) house(on(0, 0), 0.86)
+      else if (i === 1 || i === 9) beacon(on(0, 0))
+      else if (i === 8 || i === 13) peak(on(0, 0), 0.72)
+      else tree(on(0, 0), 0.98, japan)
+      for (let j = 0; j < 9; j++) {
+        const a = (tau * j) / 9
+        const p = on(r * 0.68 * Math.sin(a), r * 0.51 * Math.cos(a))
+        if (j % 3 === 0) rock(p, '#a6a396', 0, 0, 0, 0.041, 0.04, 0.052)
+        else tree(p, 0.37 + rand() * 0.46, japan && j % 2 === 1)
+      }
+    })
+    // A winding stone path, fishing boats and foam on the ocean.
+    if (!sea)
+      for (let i = 0; i < 38; i++) {
+        const t = i / 37
+        rock(
+          mount(surface(-0.54 + 0.98 * t, 0.016 + t * 0.443 - 0.072 * Math.sin(t * 9)), 1.056),
+          '#ffe1a1',
+          0,
+          0,
+          0,
+          0.022,
+          0.006,
+          0.017,
+        )
+      }
+    for (const [x, y] of [
+      [0.16, -0.379],
+      [-0.86, -0.343],
+      [0.514, 0.006],
+      [0.72, -0.638],
+    ]) {
+      const g = mount(surface(x, y))
+      g.rotateX(-0.69)
+      boat(g, 0.68)
     }
-  })
-  // A winding stone path, fishing boats and foam on the ocean.
-  if (!sea)
-    for (let i = 0; i < 38; i++) {
-      const t = i / 37
-      rock(
-        mount(surface(-0.54 + 0.98 * t, 0.016 + t * 0.443 - 0.072 * Math.sin(t * 9)), 1.056),
-        '#ffe1a1',
+    for (let j = 0; j < 1050; j++) {
+      const n = vec(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize()
+      const p = mount(n, 1.001)
+      ball(
+        p,
+        pick(['#8aefff', '#d5ffff', '#5ddcfa']),
         0,
         0,
         0,
-        0.022,
-        0.006,
-        0.017,
+        0.01 + rand() * 0.021,
+        0.0019,
+        0.003 + rand() * 0.004,
       )
     }
-  for (const [x, y] of [
-    [0.16, -0.379],
-    [-0.86, -0.343],
-    [0.514, 0.006],
-    [0.72, -0.638],
-  ]) {
-    const g = mount(surface(x, y))
-    g.rotateX(-0.69)
-    boat(g, 0.68)
-  }
-  for (let j = 0; j < 1050; j++) {
-    const n = vec(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize()
-    const p = mount(n, 1.001)
-    ball(
-      p,
-      pick(['#8aefff', '#d5ffff', '#5ddcfa']),
-      0,
-      0,
-      0,
-      0.01 + rand() * 0.021,
-      0.0019,
-      0.003 + rand() * 0.004,
-    )
-  }
-  // Soft clusters in a second, higher orbit.
-  for (const [x, y, z, size] of [
-    [-1.005, 0.734, 0.12, 0.84],
-    [0.31, 1.16, -0.12, 0.66],
-    [1.165, -0.25, 0.21, 0.66],
-    [-0.81, -0.92, 0.12, 0.61],
-    [0.81, -0.9, -0.35, 0.79],
-    [0.18, 0.66, -1.13, 0.9],
-    [-0.8, -0.45, -0.98, 0.59],
-  ]) {
-    const cl = group(root, x, y, z)
-    cl.scale.setScalar(size)
-    for (const [u, v, w, r] of [
-      [-0.137, 0, 0.001, 0.065],
-      [-0.055, 0.039, -0.024, 0.09],
-      [0.032, 0.072, 0.02, 0.11],
-      [0.132, 0.022, 0, 0.073],
-      [0.02, -0.003, 0.01, 0.103],
+    // Soft clusters in a second, higher orbit.
+    for (const [x, y, z, size] of [
+      [-1.005, 0.734, 0.12, 0.84],
+      [0.31, 1.16, -0.12, 0.66],
+      [1.165, -0.25, 0.21, 0.66],
+      [-0.81, -0.92, 0.12, 0.61],
+      [0.81, -0.9, -0.35, 0.79],
+      [0.18, 0.66, -1.13, 0.9],
+      [-0.8, -0.45, -0.98, 0.59],
     ]) {
-      ball(cl, '#fff8ff', u, v, w, r, r * 0.83, r)
+      const cl = group(root, x, y, z)
+      cl.scale.setScalar(size)
+      for (const [u, v, w, r] of [
+        [-0.137, 0, 0.001, 0.065],
+        [-0.055, 0.039, -0.024, 0.09],
+        [0.032, 0.072, 0.02, 0.11],
+        [0.132, 0.022, 0, 0.073],
+        [0.02, -0.003, 0.01, 0.103],
+      ]) {
+        ball(cl, '#fff8ff', u, v, w, r, r * 0.83, r)
+      }
     }
   }
   root.updateMatrixWorld()
@@ -541,12 +579,16 @@ export function build(world) {
     root.add(landMesh)
   }
   for (const [key, list] of batches) {
-    const mesh = new T.InstancedMesh(shapes[key], key === 'ball' ? soft : clay, list.length)
+    const mesh = new T.InstancedMesh(
+      shapes[key],
+      ['light', 'pearl', 'hoop'].includes(key) ? glow : key === 'ball' ? soft : clay,
+      list.length,
+    )
     list.forEach(([g, col], i) => {
       mesh.setMatrixAt(i, g.matrixWorld)
       mesh.setColorAt(i, new T.Color(col))
     })
-    mesh.castShadow = mesh.receiveShadow = true
+    mesh.castShadow = mesh.receiveShadow = mesh.material !== glow
     root.add(mesh)
   }
   // Each visited site adds a miniature pennant to the landscape.
@@ -568,4 +610,12 @@ export function build(world) {
     return p
   })
   return { root, anchors, flags }
+}
+
+export function dispose(root) {
+  root.traverse((o) => {
+    o.geometry?.dispose()
+    o.material?.dispose()
+    if (o.isInstancedMesh) o.dispose()
+  })
 }

@@ -9,9 +9,28 @@ import {
   ChevronRight,
   Compass,
   Flower2,
-  Hand,
   Landmark,
-  Layers,
+  Orbit,
+  Star,
+  Share2,
+  Trophy,
+  Map,
+  Rocket,
+  Satellite,
+  Moon,
+  Sun,
+  Fish,
+  Shell,
+  Anchor,
+  Building2,
+  Cpu,
+  TrainFront,
+  Leaf,
+  Egg,
+  Bone,
+  Mountain,
+  Footprints,
+  Ship,
   Minus,
   MountainSnow,
   Plus,
@@ -27,7 +46,6 @@ import {
   House,
   Sunset,
   LoaderCircle,
-  Copy,
   Globe2,
 } from 'lucide-react'
 import { worlds, fromSearch } from './worlds'
@@ -36,6 +54,11 @@ import { GuideView } from './panel'
 import '@fontsource-variable/nunito'
 import '@fontsource-variable/dm-sans'
 import './style.css'
+import './galaxy.css'
+import { Galaxy, Share } from './galaxy'
+import { decode } from './share'
+import { look, kits } from './biomes'
+import { rng } from './models'
 
 const icons = {
   stall: Store,
@@ -49,6 +72,47 @@ const icons = {
   boat: Sailboat,
   house: House,
   whale: Waves,
+}
+const symbols = {
+  orbit: Orbit,
+  probe: Satellite,
+  moon: Moon,
+  rocket: Rocket,
+  sun: Sun,
+  shell: Shell,
+  fish: Fish,
+  sub: Ship,
+  anchor: Anchor,
+  waves: Waves,
+  volcano: Mountain,
+  dino: Footprints,
+  leaf: Leaf,
+  egg: Egg,
+  bone: Bone,
+  city: Building2,
+  tower: Building2,
+  radio: RadioTower,
+  train: TrainFront,
+  chip: Cpu,
+}
+function symbol(world, i) {
+  const spot = world.spots[i]
+  return (
+    symbols[kits[world.theme]?.icons[i]] ||
+    (world.theme === 'ice' && spot.model === 'grove' ? TreePine : icons[spot.model])
+  )
+}
+function order(world) {
+  const r = rng(world.name + 'hunt')
+  const remaining = world.spots.map((_, i) => i)
+  const picks = []
+  while (remaining.length) picks.push(remaining.splice(Math.floor(r() * remaining.length), 1)[0])
+  return picks
+}
+function clue(s) {
+  if (s.clue) return s.clue
+  const hint = s.info.replaceAll(s.name, '…')
+  return hint.length > 106 ? hint.slice(0, 105) + '…' : hint
 }
 const colors = ['#91ccff', '#ff956d', '#ffcc66', '#68dfc4', '#ff94bc']
 function read(key, fallback) {
@@ -96,10 +160,12 @@ function Planet({ world, visited, open, controller }) {
   const node = useRef(null),
     pins = useRef([]),
     model = useRef(null)
+  const latest = useRef(open)
+  latest.current = open
   const [fallback, setFallback] = useState(false)
   useEffect(() => {
     try {
-      const view = scene(node.current, world, pins.current, open)
+      const view = scene(node.current, world, pins.current, (i) => latest.current(i))
       model.current = view
       controller.current = view
       return () => {
@@ -123,7 +189,7 @@ function Planet({ world, visited, open, controller }) {
     >
       {fallback && <p>3D unavailable. Explore the sites below.</p>}
       {world.spots.map((spot, i) => {
-        const Icon = world.theme === 'ice' && spot.model === 'grove' ? TreePine : icons[spot.model]
+        const Icon = symbol(world, i)
         return (
           <button
             key={i}
@@ -143,7 +209,7 @@ function Planet({ world, visited, open, controller }) {
     </div>
   )
 }
-function Modal({ title, close, children, icon }) {
+function Modal({ title, close, children, icon, wide = false }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -152,6 +218,7 @@ function Modal({ title, close, children, icon }) {
   }, [])
   return (
     <dialog
+      className={wide ? 'galaxy' : ''}
       ref={ref}
       aria-label={title}
       onCancel={(e) => {
@@ -177,10 +244,19 @@ function App() {
   const canvas = useRef(),
     controller = useRef(),
     audio = useRef()
-  const [created, saveCreated] = useState(() => read('worlds', []))
+  const [created, saveCreated] = useState(() => read('worlds', []).map(look))
+  const [guest, receive] = useState(null)
+  const [stars, setStars] = useState(() => read('favorites', []))
+  const [hunt, play] = useState(false)
+  const [scores, score] = useState(() => read('hunt', {}))
+  const [miss, wrong] = useState(false)
   const all = [...worlds, ...created]
   const [id, select] = useState(() => location.hash.slice(1) || read('last', 'japan'))
-  const world = all.find((w) => w.id === id) || all[0]
+  const world = guest || all.find((w) => w.id === id) || all[0]
+  const favorite = stars.includes(world.id)
+  const count = scores[world.id] || 0
+  const won = count === world.spots.length
+  const target = order(world)[count]
   const [progress, saveProgress] = useState(() => read('progress', {}))
   const visited = progress[world.id] || []
   const [modal, setModal] = useState(null),
@@ -196,9 +272,62 @@ function App() {
   const close = () => {
     if (!busy) setModal(null)
   }
+  function bookmark() {
+    if (guest) {
+      const next = [guest, ...created]
+      if (!store('worlds', next)) return notify('Storage full. Keep your link to return.')
+      saveCreated(next)
+      store('progress', progress)
+      store('hunt', scores)
+      choose(guest.id)
+    }
+    const next = favorite ? stars.filter((k) => k !== world.id) : [world.id, ...stars]
+    setStars(next)
+    if (!store('favorites', next)) notify('Storage unavailable. Saved for this session.')
+    else notify(favorite ? 'Removed from favorites' : 'Saved to favorites')
+  }
+  function updateHunt(n) {
+    const next = { ...scores, [world.id]: n }
+    score(next)
+    if (!guest) store('hunt', next)
+  }
+  function start() {
+    if (won) updateHunt(0)
+    wrong(false)
+    play(true)
+    ctrl('home')
+  }
   function ctrl(a) {
     controller.current?.control(a)
   }
+  useEffect(() => {
+    let generation = 0
+    async function visit() {
+      const version = ++generation
+      const hash = location.hash.slice(1)
+      play(false)
+      setModal(null)
+      receive(null)
+      if (!hash.startsWith('visit=')) {
+        if (hash) select(hash)
+        return
+      }
+      try {
+        const data = await decode(hash.slice(6))
+        if (version !== generation) return
+        receive({ ...fromSearch(data.query, data), shared: true })
+        notify('Shared planet · Star to save in your galaxy')
+      } catch {
+        if (version === generation) notify('Invalid or incomplete planet link')
+      }
+    }
+    visit()
+    addEventListener('hashchange', visit)
+    return () => {
+      generation++
+      removeEventListener('hashchange', visit)
+    }
+  }, [])
   useEffect(() => sky(canvas.current), [])
   useEffect(() => {
     fetch('/api/status')
@@ -233,20 +362,34 @@ function App() {
   }, [toast])
   function open(i) {
     document.querySelector('dialog')?.scrollTo(0, 0)
-    setModal(i)
+    if (hunt) {
+      if (i !== target) {
+        wrong(true)
+        return
+      }
+      wrong(false)
+      updateHunt(count + 1)
+      if (count + 1 === world.spots.length) {
+        play(false)
+        setModal('treasure')
+      }
+    } else setModal(i)
     saveProgress((prev) => {
       const updated = { ...prev, [world.id]: [...new Set([...(prev[world.id] || []), i])] }
-      store('progress', updated)
+      if (!guest) store('progress', updated)
       return updated
     })
   }
   function choose(id) {
+    receive(null)
+    play(false)
     select(id)
     store('last', id)
     setModal(null)
     history.replaceState(null, '', '#' + id)
   }
   function step(n) {
+    if (guest) return choose(all[n < 0 ? all.length - 1 : 0].id)
     choose(all[(index + n + all.length) % all.length].id)
   }
   function prepare(topic = '') {
@@ -287,19 +430,6 @@ function App() {
       setBusy(false)
     }
   }
-  async function share() {
-    const url = new URL(location.href)
-    url.hash = world.id
-    try {
-      const copy = !worlds.includes(world)
-        ? [world.name, ...world.spots.map((s) => s.name + ' · ' + s.source.url)].join('\n')
-        : url.href
-      await navigator.clipboard.writeText(copy)
-      notify(!worlds.includes(world) ? 'Discovery links copied' : 'Planet link copied')
-    } catch {
-      notify('Clipboard unavailable')
-    }
-  }
   const completed = visited.length === world.spots.length
   return (
     <main>
@@ -324,9 +454,14 @@ function App() {
           >
             {sound ? <Volume2 /> : <VolumeX />}
           </button>
-          <button className="soft" aria-label="My planets" onClick={() => setModal('collection')}>
-            <Layers />
-            <span>My planets</span>
+          <button
+            className="soft"
+            aria-label="Galaxy"
+            title="Galaxy"
+            onClick={() => setModal('collection')}
+          >
+            <Orbit />
+            <span>Galaxy</span>
           </button>
           <button className="primary" aria-label="New planet" onClick={() => prepare()}>
             <Plus />
@@ -336,34 +471,77 @@ function App() {
       </header>
       <Planet key={world.id} {...{ world, visited, open, controller }} />
       <footer>
-        <div className="hint">
-          <Hand /> Drag to rotate
-        </div>
-        <div className="picker">
-          <button className="round" aria-label="Previous planet" onClick={() => step(-1)}>
-            <ChevronLeft />
+        <div className="tools">
+          <button
+            className="round"
+            aria-label={favorite ? 'Unfavorite' : 'Favorite'}
+            aria-pressed={favorite}
+            title={guest ? 'Save to galaxy' : 'Favorite'}
+            onClick={bookmark}
+          >
+            <Star fill={favorite ? 'currentColor' : 'none'} />
           </button>
-          <div className="caption">
-            <h1>{world.name}</h1>
+          <button
+            className="round"
+            aria-label="Share planet"
+            title="Share planet"
+            onClick={() => setModal('share')}
+          >
+            <Share2 />
+          </button>
+          {!hunt && (
             <button
-              title="View discoveries and save a postcard"
-              className="progress"
-              onClick={() => setModal('spots')}
+              className="soft hunt-btn"
+              aria-label="Treasure hunt"
+              title="Treasure hunt"
+              onClick={start}
             >
-              <span className="dots">
-                {world.spots.map((s, i) => (
-                  <i key={i} className={visited.includes(i) ? 'found' : ''} />
-                ))}
-              </span>
-              {completed
-                ? 'All discovered'
-                : visited.length + ' / ' + world.spots.length + ' discovered'}
+              {won ? <Trophy /> : <Map />}
+              <span>{won ? 'Play again' : 'Hunt'}</span>
+            </button>
+          )}
+        </div>
+        {hunt ? (
+          <div className="clue" role="status">
+            <div>
+              <b>
+                {miss ? 'Try another pin' : 'Find the landmark'} · {count + 1} / {world.spots.length}
+              </b>
+              <br />
+              {clue(world.spots[target])}
+            </div>
+            <button className="round" aria-label="Pause hunt" onClick={() => play(false)}>
+              <X />
             </button>
           </div>
-          <button className="round" aria-label="Next planet" onClick={() => step(1)}>
-            <ChevronRight />
-          </button>
-        </div>
+        ) : (
+          <div className="picker">
+            <button className="round" aria-label="Previous planet" onClick={() => step(-1)}>
+              <ChevronLeft />
+            </button>
+            <div className="caption">
+              <h1>{world.name}</h1>
+              <button
+                title="View discoveries and save a postcard"
+                className="progress"
+                onClick={() => setModal('spots')}
+              >
+                {won && <Trophy color="var(--sun)" />}
+                <span className="dots">
+                  {world.spots.map((s, i) => (
+                    <i key={i} className={visited.includes(i) ? 'found' : ''} />
+                  ))}
+                </span>
+                {completed
+                  ? 'All discovered'
+                  : visited.length + ' / ' + world.spots.length + ' discovered'}
+              </button>
+            </div>
+            <button className="round" aria-label="Next planet" onClick={() => step(1)}>
+              <ChevronRight />
+            </button>
+          </div>
+        )}
         <div className="controls">
           <button aria-label="Zoom out" onClick={() => ctrl('out')}>
             <Minus />
@@ -378,26 +556,55 @@ function App() {
       </footer>
       {modal === 'collection' && (
         <Modal
-          title="My planets"
+          wide
+          title="My galaxy"
           icon={
             <>
-              <Layers /> Collection
+              <Orbit />
+              {all.length} planets · Select a world to travel
             </>
           }
           close={close}
         >
-          {all.map((w) => (
-            <button className="row" key={w.id} onClick={() => choose(w.id)}>
-              <i style={{ backgroundColor: w.water }} />
-              {w.name}
-              <small>
-                {progress[w.id]?.length || 0}/{w.spots.length}
-              </small>
-              {world === w ? <Check /> : <ChevronRight />}
+          <Galaxy {...{ created, worlds, world, progress, stars, choose }} />
+        </Modal>
+      )}
+      {modal === 'share' && (
+        <Modal
+          title="Share planet"
+          icon={
+            <>
+              <Share2 />
+              {world.name}
+            </>
+          }
+          close={close}
+        >
+          <Share world={world} builtin={worlds.includes(world)} />
+        </Modal>
+      )}
+      {modal === 'treasure' && (
+        <Modal
+          title="Treasure found!"
+          icon={
+            <>
+              <Trophy /> {world.name}
+            </>
+          }
+          close={close}
+        >
+          <p>
+            You followed all {count} clues and collected every flag. Take your expedition postcard home.
+          </p>
+          {controller.current && (
+            <button className="primary wide" onClick={() => controller.current.save(visited)}>
+              <Download />
+              Save postcard
             </button>
-          ))}
-          <button className="primary wide" onClick={() => prepare()}>
-            <Plus /> New planet
+          )}
+          <button className="soft wide" onClick={() => setModal('collection')}>
+            <Orbit />
+            Explore the galaxy
           </button>
         </Modal>
       )}
@@ -413,7 +620,7 @@ function App() {
         >
           {world.spots.map((s, i) => (
             <button className="row" key={i} onClick={() => open(i)}>
-              {React.createElement(icons[s.model], { color: colors[i] })}
+              {React.createElement(symbol(world, i), { color: colors[i] })}
               {s.name}
               {visited.includes(i) ? <Check /> : <ChevronRight />}
             </button>
@@ -423,19 +630,12 @@ function App() {
               <Download /> Save postcard
             </button>
           )}
-          <button
-            className="soft wide"
-            onClick={async () => {
-              setModal(null)
-              await share()
-            }}
-          >
-            <Copy />
-            {!worlds.includes(world) ? 'Copy discovery links' : 'Copy planet link'}
+          <button className="soft wide" onClick={() => setModal('share')}>
+            <Share2 />
+            Share planet
           </button>
           <p className="meta">
-            OpenUI · Monid / Tavily {!worlds.includes(world) ? 'search' : 'saved search'} · Illustrative
-            world
+            OpenUI · {world.shared ? 'Shared snapshot' : 'Monid / Tavily'} · Illustrative world
           </p>
         </Modal>
       )}
@@ -460,7 +660,13 @@ function App() {
               onChange={(e) => setName(e.target.value)}
             />
             <div className="chips">
-              {['Tokyo street food', 'Japan in Bloom', 'Whale Song'].map((s) => (
+              {[
+                'Black holes',
+                'Deep sea life',
+                'Age of dinosaurs',
+                'Cyberpunk cities',
+                'Tokyo street food',
+              ].map((s) => (
                 <button type="button" key={s} disabled={busy} onClick={() => setName(s)}>
                   {s}
                 </button>
@@ -505,13 +711,14 @@ function App() {
           close={close}
           icon={
             <>
-              {React.createElement(icons[spot.model], { color: colors[modal] })}
+              {React.createElement(symbol(world, modal), { color: colors[modal] })}
               {world.name} · {Number(modal) + 1}/{world.spots.length}
             </>
           }
         >
           <GuideView
             key={world.id + modal}
+            world={world}
             spot={spot}
             index={modal}
             branch={(s) => prepare(s.activity.topic || s.name + ' · ' + world.name)}

@@ -1,6 +1,6 @@
 import { postcard } from './postcard.js'
 import * as T from 'three'
-import { build, rng, vec } from './models.js'
+import { build, dispose, rng, vec } from './models.js'
 
 export function sky(canvas) {
   const paint = () => {
@@ -97,7 +97,7 @@ export function scene(mount, world, labels, onSelect) {
   function resize() {
     w = mount.clientWidth
     h = mount.clientHeight
-    unit = Math.min(w * (w < 650 ? 0.332 : 0.278), h * 0.334)
+    unit = Math.min(w * (w < 650 ? 0.332 : 0.278), h * 0.334) * (world.theme === 'orbit' ? 0.85 : 1)
     gl.setSize(w, h)
     dirty = true
     update()
@@ -124,7 +124,7 @@ export function scene(mount, world, labels, onSelect) {
       const side = p.x < 0 ? -1 : 1
       const gap = compact ? 12 : 22
       const dx = compact ? [-29, 30, -7, 30, -44][i] : side * [0.59, 0.68, 0.64, 0.7, 0.8][i] * unit
-      const dy = compact ? [-54, -54, 49, 73, 60][i] : [-0.16, -0.18, 0.11, 0.28, 0.35][i] * unit
+      const dy = compact ? [-70, -66, 50, 100, 95][i] : [-0.16, -0.18, 0.11, 0.28, 0.35][i] * unit
       const half = el.offsetWidth / 2
       const cx = T.MathUtils.clamp(x + dx, half + gap, w - half - gap)
       let cy = T.MathUtils.clamp(y + dy, 24, h - 22)
@@ -244,11 +244,7 @@ export function scene(mount, world, labels, onSelect) {
     destroy() {
       cancelAnimationFrame(frame)
       observer.disconnect()
-      root.traverse((o) => {
-        o.geometry?.dispose()
-        o.material?.dispose()
-        if (o.isInstancedMesh) o.dispose()
-      })
+      dispose(root)
       sun.shadow.dispose()
       gl.dispose()
       canvas.remove()
