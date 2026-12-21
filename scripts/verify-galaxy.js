@@ -112,6 +112,19 @@ try {
   await guest.locator('.tiles').waitFor()
   console.log('snapshot ok', url.length, 'characters', calls, 'mock requests')
   assert.equal(calls, 1)
+  await p.unroute('**/api/search')
+  await p.route('**/api/search', (r) =>
+    r.fulfill({ json: { ...data, query: 'Deep sea signals', plan: null } }),
+  )
+  await click('Close')
+  await click('New planet')
+  await p.locator('#topic').fill('Deep sea signals')
+  await click('Create planet')
+  await p.getByRole('heading', { name: 'Deep sea signals' }).waitFor()
+  await p.locator('.pin').first().click()
+  await p.locator('.tiles').waitFor()
+  await p.getByText(/Local activities/).waitFor()
+  console.log('fallback ok')
   assert.deepEqual(errors, [])
 } catch (e) {
   console.error(errors)

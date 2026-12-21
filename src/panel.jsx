@@ -330,7 +330,8 @@ const Guide = leaf(
 )
 const library = createLibrary({ root: 'Guide', components: [Guide, ...components] })
 // Serialize validated activity arguments as data. Source excerpts stay in context.
-export function compile({ activity: a, first, generated }, index) {
+export function compile({ activity: a, first, generated, fallback }, index) {
+  const branch = generated || fallback
   const args =
     a.kind === 'Quiz'
       ? [a.question, a.answers, a.correct]
@@ -345,11 +346,11 @@ export function compile({ activity: a, first, generated }, index) {
               : [index]
   const order = first === 'activity' || a.kind === 'Recording' ? 'activity, note' : 'note, activity'
   return [
-    'root = Guide([' + order + (generated ? ', trail' : '') + ', refs])',
+    'root = Guide([' + order + (branch ? ', trail' : '') + ', refs])',
     'note = FieldNote(' + index + ')',
     'activity = ' + a.kind + '(' + args.map((x) => JSON.stringify(x)).join(', ') + ')',
     'refs = Evidence(' + index + ')',
-    ...(generated ? ['trail = Trail(' + index + ')'] : []),
+    ...(branch ? ['trail = Trail(' + index + ')'] : []),
   ].join('\n')
 }
 export function GuideView({ world, spot, index, branch }) {
@@ -365,6 +366,9 @@ export function GuideView({ world, spot, index, branch }) {
       ) : spot.activity.kind === 'Trail' ? (
         <p className="meta">AI guide unavailable · Showing the search excerpt only</p>
       ) : null}
+      {spot.fallback && (
+        <p className="meta">AI guide unavailable · Local activities with search excerpts</p>
+      )}
       <Renderer library={library} response={code} isStreaming={false} />
       <details>
         <summary>OpenUI Lang</summary>

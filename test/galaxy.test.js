@@ -70,3 +70,10 @@ test('invalid source indexes, malformed payloads and oversized expansions fail c
   record.results[0].url = 'http://example.org'
   await assert.rejects(decode(packed(record)))
 })
+import { fieldTrip } from '../src/field-trip.js'
+test('a missing guide gets five locally playable stops without inventing facts', () => {
+  const { results } = fixture('orbit')
+  const activities = results.map((s, i) => fieldTrip('orbit', i, s))
+  assert.equal(new Set(activities.map((s) => s.activity.kind)).size, 5)
+  assert.ok(activities.every((s) => s.clue && s.fallback && !s.generated))
+})

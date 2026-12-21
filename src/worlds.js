@@ -1,3 +1,4 @@
+import { fieldTrip } from './field-trip.js'
 import { classify, look } from './biomes.js'
 import orbit from './data/orbit.json'
 import neon from './data/neon.json'
@@ -222,6 +223,7 @@ export const worlds = [
 export function fromSearch(name, search) {
   const rand = rng(name)
   const { plan, ...record } = search
+  const theme = classify(name, plan?.biome)
   const seen = new Set()
   const spots = plan
     ? plan.spots.map((s) => ({
@@ -250,15 +252,11 @@ export function fromSearch(name, search) {
           Object.keys(keywords).find((k) => !seen.has(k) && keywords[k].test(text)) ||
           choices[Math.floor(rand() * choices.length)]
         seen.add(model)
-        const raw = source.title.replace(/^https?:\/\//, '').split(/ [|–—-] /)[0]
-        const label = Array.from(raw).slice(0, 19).join('') + (raw.length > 19 ? '…' : '')
         const info =
           source.excerpt.slice(0, 370).replace(/^#+ /, '') + (source.excerpt.length > 370 ? '…' : '')
-        const activity = { kind: 'Trail', topic: source.title.slice(0, 75) }
-        return { name: label, info, search: record, source, model, activity }
+        return { ...fieldTrip(theme, i, source), info, search: record, source, model }
       })
   const color = () => Math.floor(rand() * 360)
-  const theme = classify(name, plan?.biome)
   if (theme === 'market')
     spots.forEach((s, i) => {
       s.model = ['bowl', 'stall', 'house', 'stall', 'grove'][i]
