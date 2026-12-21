@@ -1,0 +1,130 @@
+{
+  "query": "Tokyo street food",
+  "date": "2026-12-20",
+  "cost": 0.008,
+  "results": [
+    {
+      "title": "Best Street Food in Tokyo: What to Eat, Where to Find It, and What It Costs",
+      "url": "https://anydoko.substack.com/p/best-street-food-in-tokyo-what-to",
+      "excerpt": "# Best Street Food in Tokyo: What to Eat, Where to Find It, and What It Costs The best street food in Tokyo is found in five specific pockets of the city Tsukiji Outer Market, Ameya-Yokocho, Omoide Yokocho, Asakusa’s Nakamise-dori, and Harajuku’s Takeshita Street where standing counters and narrow alleys sell everything from grilled tamagoyaki to yakitori for between ¥100 and ¥2,500 per item. Unlike Bangkok or Taipei, Tokyo has no single central night market; its street food is spread across neighborhoods, each built around a different flavor and history. [...] ## The 5 Best Street Food Neighborhoods in Tokyo ### 1. Tsukiji Outer Market (best for seafood and tamagoyaki) *"
+    },
+    {
+      "title": "Tokyo Street Food Guide: Where to Eat It (2026)",
+      "url": "https://www.tokyotourism.org/tokyo-street-food",
+      "excerpt": "# Tokyo Street Food Guide: Where to Eat (and the No-Walking Rule) ## Where to actually find street food in Tokyo ### Tsukiji Outer Market — breakfast by the spoonful Wander the lanes for tamagoyaki (sweet rolled omelette) skewers around ¥100–150, grilled scallops and fat oysters, uni (sea urchin) served in the shell, otoro tuna by the slice, and strawberry daifuku from the queue-worthy stalls. Most counters let you stand and eat beside them. Go in the morning — normal retail sales run from 9:00 a.m. to 2:00 p.m., and individual shops set their own hours after that. [...] ### Shotengai worth seeking out Tokyo has hundreds of covered or open shopping streets, and the good o"
+    },
+    {
+      "title": "Tokyo Street Food: Best Markets, Alleys and Night Eats│eatmono JAPAN TOURISM",
+      "url": "https://eatmono.info/tokyo-street-food-guide",
+      "excerpt": "# Tokyo Street Food: Best Markets, Alleys and Night Eats 目次 * 2 Top 8 Tokyo Street Foods You Must Try + 2.1 1. Yakitori (Grilled Chicken Skewers) + 2.2 2. Tamagoyaki (Japanese Rolled Omelet) + 2.3 3. Melon Pan (Sweet Bread) + 2.4 4. Monjayaki (Tokyo’s Answer to Okonomiyaki) + 2.5 5. Senbei (Rice Crackers) + 2.6 6. Kakigori (Shaved Ice) + 2.7 7. Gyudon-Style Street Bowls + 2.8 8. Ningyo-yaki (Doll-Shaped Cakes) [...] ## Top 8 Tokyo Street Foods You Must Try ### 5. Senbei (Rice Crackers) In the Nakamise shopping street leading to Sensoji Temple in Asakusa, vendors grill fresh senbei right before your eyes. Brushed with soy sauce as they sizzle, these giant rice crackers are"
+    },
+    {
+      "title": "Top 10 Tokyo Street Foods Guide | Jasumo",
+      "url": "https://jasumo.com/top-10-must-try-tokyo-street-foods-for-first-time-visitors-with-locations-prices",
+      "excerpt": "# Best Tokyo Street Food: Where and Where to Find the Best Tokyo Street Food ## Tokyo Street Foods Guide: Tsukiji Outer market Fresh seafood and Snacks Although the inner fish market has shifted to Toyosu, Tsukiji Outer Market has been made a destination of fresh seafood and street food such as grilled scallops and sushi rolls and imagawayaki. ### Shibuya and Harajuku: Street Scene of Trendy Food Shibuya and Harajuku are popular among younger people and have innovative food booths, such as taiyaki ice cream and new versions of traditional dishes. [...] # Top 10 Must-Try Tokyo Street Foods for First-Time Visitors (With Locations & Prices) ## Table 1: Top Tokyo Street Foods"
+    },
+    {
+      "title": "Best Street Food in Tokyo and Where To Find It?",
+      "url": "https://happinessontheway.com/best-street-food-in-tokyo",
+      "excerpt": "# Best Street Food in Tokyo and Where To Find It? ## What Counts as “Street Food” in Tokyo (and What Doesn’t)? A lively street food and nightlife area in Japan In Tokyo, “street food” usually means quick, takeaway food eaten near where you buy it — not food you carry around the city. That typically includes: * Yatai stalls, which pop up mostly during festivals, seasonal events, or in late-night areas * Market stalls selling hot food meant to be eaten nearby * Festival food, cooked fresh and handed over quickly * Take-away counters where you stand and eat on the spot"
+    }
+  ],
+  "plan": {
+    "spots": [
+      {
+        "name": "Tsukiji Bites",
+        "info": "Tokyo's street food sits in five distinct pockets rather than one central night market. Tsukiji Outer Market offers morning seafood and sweet rolled omelette skewers.",
+        "source": 0,
+        "model": "boat",
+        "first": "note",
+        "activity": {
+          "kind": "Quiz",
+          "question": "Where are sweet rolled omelette skewers found?",
+          "answers": [
+            "Tsukiji Outer",
+            "Harajuku",
+            "Shibuya"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Morning Stalls",
+        "info": "Retail sales at Tsukiji Outer Market typically run from 9:00 a.m. to 2:00 p.m. Visitors often stand beside counters to eat uni, oysters, or strawberry daifuku.",
+        "source": 1,
+        "model": "stall",
+        "first": "activity",
+        "activity": {
+          "kind": "Dial",
+          "question": "Explore Tsukiji treats",
+          "answers": [
+            "Egg Skewer",
+            "Sea Urchin",
+            "Daifuku"
+          ],
+          "details": [
+            "Sweet rolled omelette around ¥100–150.",
+            "Served fresh in the shell.",
+            "Popular sweet treat with queues."
+          ]
+        }
+      },
+      {
+        "name": "Nakamise Senbei",
+        "info": "Along the shopping street leading to Sensoji Temple in Asakusa, vendors grill rice crackers in plain view. They brush the sizzling crackers with soy sauce.",
+        "source": 2,
+        "model": "pagoda",
+        "first": "note",
+        "activity": {
+          "kind": "Quiz",
+          "question": "What seasons rice crackers at Nakamise?",
+          "answers": [
+            "Soy sauce",
+            "Honey glaze",
+            "Sweet miso"
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "name": "Trendy Booths",
+        "info": "While the inner fish market moved to Toyosu, Tsukiji Outer Market stays lively for fresh bites. Shibuya and Harajuku draw younger crowds with trendy booths.",
+        "source": 3,
+        "model": "tower",
+        "first": "activity",
+        "activity": {
+          "kind": "Dial",
+          "question": "Explore youth hubs",
+          "answers": [
+            "Harajuku",
+            "Shibuya",
+            "Toyosu"
+          ],
+          "details": [
+            "Trendy booths with innovative bites.",
+            "Popular with younger visitors.",
+            "Where inner fish market moved."
+          ]
+        }
+      },
+      {
+        "name": "Eat Near Stalls",
+        "info": "In Tokyo, street food is typically eaten right near where you buy it rather than carried around. Yatai stalls appear at festivals, seasonal events, and late hours.",
+        "source": 4,
+        "model": "bowl",
+        "first": "note",
+        "activity": {
+          "kind": "Quiz",
+          "question": "When do yatai stalls often appear?",
+          "answers": [
+            "Festivals",
+            "Noon only",
+            "Subway rides"
+          ],
+          "correct": 0
+        }
+      }
+    ],
+    "cost": 0.00015
+  }
+}
